@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+<main>
+  <section class="dashboard-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h1>Admin dashboard</h1>
+        <p class="muted">Manage offers and view bookings.</p>
+      </div>
+
+      <div class="stats-grid reveal">
+        <div class="stat-card"><span><%= stats.totalOffers %></span>Offers</div>
+        <div class="stat-card"><span><%= stats.totalUsers %></span>Users</div>
+        <div class="stat-card"><span><%= stats.totalBookings %></span>Bookings</div>
+        <div class="stat-card"><span>₹<%= stats.revenue.toLocaleString('en-IN') %></span>Revenue (paid)</div>
+      </div>
+
+      <h2>Offers</h2>
+      <div class="admin-table-wrap reveal">
+        <table class="admin-table">
+          <thead><tr><th>Title</th><th>Destination</th><th>Price</th><th>Seats left</th><th>Active</th><th></th></tr></thead>
+          <tbody>
+          <% offers.forEach(function(o) { %>
+            <tr>
+              <td><%= o.title %></td>
+              <td><%= o.destination %></td>
+              <td>₹<%= o.price_per_person.toLocaleString('en-IN') %></td>
+              <td>
+                <form action="/admin/offers/<%= o.id %>/seats" method="POST" class="inline-form seats-form">
+                  <input type="number" name="seats_left" value="<%= o.seats_left %>" min="0" />
+                  <button type="submit" class="btn btn-outline btn-sm">Save</button>
+                </form>
+              </td>
+              <td><span class="status-pill status-<%= o.active ? 'paid' : 'cancelled' %>"><%= o.active ? 'active' : 'hidden' %></span></td>
+              <td>
+                <form action="/admin/offers/<%= o.id %>/toggle" method="POST" class="inline-form">
+                  <button type="submit" class="btn btn-ghost btn-sm"><%= o.active ? 'Hide' : 'Show' %></button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Recent bookings</h2>
+      <div class="admin-table-wrap reveal">
+        <table class="admin-table">
+          <thead><tr><th>Traveler</th><th>Offer</th><th>Travelers</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+          <% bookings.forEach(function(b) { %>
+            <tr>
+              <td><%= b.user_name %><br/><span class="muted"><%= b.user_email %></span></td>
+              <td><%= b.offer_title %></td>
+              <td><%= b.travelers %></td>
+              <td><%= b.travel_date %></td>
+              <td>₹<%= b.amount.toLocaleString('en-IN') %></td>
+              <td><span class="status-pill status-<%= b.status %>"><%= b.status %></span></td>
+            </tr>
+          <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>

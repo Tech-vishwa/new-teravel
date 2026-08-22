@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<main>
+  <section class="detail-hero theme-<%= offer.theme_color %>">
+    <div class="container">
+      <a href="/#offers" class="back-link">← All offers</a>
+      <div class="detail-hero-grid reveal">
+        <div>
+          <span class="badge-discount">⁠<%= offer.discount_percent %>% OFF · Onam Season</span>
+          <h1><%= offer.title %></h1>
+          <p class="lead"><%= offer.destination %> · <%= offer.duration_days %> days</p>
+        </div>
+        <div class="detail-emoji" aria-hidden="true">
+          <% if (offer.theme_color === 'emerald') { %>🛶<% } else if (offer.theme_color === 'amber') { %>⛰️<% } else if (offer.theme_color === 'rose') { %>🚣<% } else if (offer.theme_color === 'teal') { %>🦩<% } else { %>💦<% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-body">
+    <div class="container detail-grid">
+      <div class="detail-main reveal">
+        <h2>About this trip</h2>
+        <p><%= offer.description %></p>
+
+        <h3>Highlights</h3>
+        <ul class="highlight-list">
+          <% offer.highlights.forEach(function(h) { %><li><%= h %></li><% }); %>
+        </ul>
+
+        <h3>Good to know</h3>
+        <ul class="highlight-list">
+          <li><%= offer.seats_left %> seats currently available</li>
+          <li>Free rescheduling up to 5 days before departure</li>
+          <li>Prices are per person, all-inclusive of stated activities</li>
+        </ul>
+      </div>
+
+      <aside class="booking-card reveal" style="animation-delay:.1s">
+        <div class="booking-price">
+          <span class="price-old">₹<%= offer.price_per_person.toLocaleString('en-IN') %></span>
+          <span class="price-new">₹<%= offer.discounted_price.toLocaleString('en-IN') %></span>
+          <span class="muted">/ person</span>
+        </div>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="alert alert-error"><%= error %></div>
+        <% } %>
+
+        <% if (typeof user !== 'undefined' && user) { %>
+          <% if (offer.seats_left > 0) { %>
+          <form action="/offers/<%= offer.slug %>/book" method="POST" class="booking-form" novalidate>
+            <label for="full_name">Lead traveler name</label>
+            <input type="text" id="full_name" name="full_name" required minlength="2" autocomplete="name" />
+
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" required pattern="[0-9+\-\s]{7,15}" autocomplete="tel" />
+
+            <label for="travelers">Number of travelers</label>
+            <input type="number" id="travelers" name="travelers" min="1" max="<%= Math.min(10, offer.seats_left) %>" value="1" required />
+
+            <label for="travel_date">Travel date</label>
+            <input type="date" id="travel_date" name="travel_date" required min="<%= new Date().toISOString().split('T')[0] %>" />
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Continue to payment</button>
+            <p class="fine-print muted">You'll review the total before paying.</p>
+          </form>
+          <% } else { %>
+            <div class="alert alert-error">Sold out for this package.</div>
+          <% } %>
+        <% } else { %>
+          <p class="muted">Log in to book this package.</p>
+          <a href="/login" class="btn btn-primary btn-block">Log in to book</a>
+          <a href="/signup" class="btn btn-outline btn-block">Create an account</a>
+        <% } %>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

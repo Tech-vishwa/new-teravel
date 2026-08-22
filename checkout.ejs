@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+<main>
+  <section class="auth-section">
+    <div class="container auth-container reveal">
+      <div class="auth-card checkout-card">
+        <h1>Confirm & pay</h1>
+        <p class="muted"><%= offer.title %></p>
+        <div class="checkout-total">
+          <span>Total amount</span>
+          <strong>₹<%= amount.toLocaleString('en-IN') %></strong>
+        </div>
+
+        <% if (razorpayEnabled) { %>
+          <p class="muted">You'll be redirected to Razorpay's secure checkout.</p>
+          <button id="payBtn" class="btn btn-primary btn-block btn-lg">Pay ₹<%= amount.toLocaleString('en-IN') %></button>
+          <div id="payError" class="alert alert-error" style="display:none"></div>
+        <% } else { %>
+          <div class="alert alert-error">
+            Payment gateway isn't configured yet (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET missing).
+            You can still reserve this booking now and pay later.
+          </div>
+          <form action="/bookings/<%= bookingId %>/confirm-offline" method="POST">
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Reserve without paying now</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+
+<% if (razorpayEnabled) { %>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  document.getElementById('payBtn').addEventListener('click', function () {
+    var options = {
+      key: "<%= keyId %>",
+      amount: <%= amount * 100 %>,
+      currency: "INR",
+      name: "OnamTravel",
+      description: "<%= offer.title %>",
+      order_id: "<%= orderId %>",
+      handler: function (response) {
+        fetch('/bookings/<%= bookingId %>/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(response)
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.ok) {
+              window.location.href = data.redirect;
+            } else {
+              document.getElementById('payError').style.display = 'block';
+              document.getElementById('payError').textContent = data.message || 'Payment verification failed.';
+            }
+          });
+      },
+      theme: { color: "#0E7C6D" }
+    };
+    var rzp = new Razorpay(options);
+    rzp.open();
+  });
+</script>
+<% } %>
+</body>
+</html>

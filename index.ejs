@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+
+<main>
+  <section class="hero">
+    <div class="petal-field" aria-hidden="true">
+      <% for (let i = 0; i < 14; i++) { %><span class="petal p<%= (i % 6) + 1 %>"></span><% } %>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">🌼 Onam 2026 Season Sale</span>
+        <h1>Kerala, in full <span class="text-gradient">bloom</span>.</h1>
+        <p class="lead">Handpicked houseboats, hill escapes and heritage trails for Onam — with snake boat races, Sadya feasts, and pookalam flower carpets. Book online, seats confirmed instantly.</p>
+        <div class="hero-actions">
+          <a href="#offers" class="btn btn-primary btn-lg">Explore offers</a>
+          <a href="#why" class="btn btn-outline btn-lg">Why OnamTravel?</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>25%</strong><span>up to off</span></div>
+          <div><strong>5</strong><span>Kerala destinations</span></div>
+          <div><strong>4.8★</strong><span>traveler rating</span></div>
+        </div>
+      </div>
+      <div class="hero-art reveal" style="animation-delay:.15s">
+        <svg viewBox="0 0 420 420" class="boat-illustration" role="img" aria-label="Illustration of a traditional Kerala snake boat on backwaters">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFE9B8"/>
+              <stop offset="100%" stop-color="#FFC978"/>
+            </linearGradient>
+            <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E9E8B"/>
+              <stop offset="100%" stop-color="#0E7C6D"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="420" height="260" fill="url(#sky)" rx="24"/>
+          <circle cx="330" cy="70" r="34" fill="#FFDD8A" class="sun-pulse"/>
+          <path d="M0 190 Q60 170 120 190 T240 190 T360 190 T420 190 V420 H0 Z" fill="url(#water)"/>
+          <g class="boat-bob">
+            <path d="M60 230 Q210 190 360 230 L340 260 Q210 235 80 260 Z" fill="#5B3A29"/>
+            <path d="M90 230 L80 260 M330 230 L340 260" stroke="#3E271B" stroke-width="4" stroke-linecap="round"/>
+            <rect x="150" y="195" width="120" height="40" rx="8" fill="#E8590C"/>
+            <rect x="160" y="203" width="20" height="24" rx="3" fill="#FFF3D6"/>
+            <rect x="190" y="203" width="20" height="24" rx="3" fill="#FFF3D6"/>
+            <rect x="220" y="203" width="20" height="24" rx="3" fill="#FFF3D6"/>
+            <rect x="250" y="203" width="10" height="24" rx="3" fill="#FFF3D6"/>
+          </g>
+          <g class="ripple"><ellipse cx="210" cy="262" rx="150" ry="8" fill="#0A5C51" opacity="0.4"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip reveal">
+    <div class="container strip-inner">
+      <div>✅ Instant confirmation</div>
+      <div>🔒 Secure payments</div>
+      <div>🧺 Handpicked local hosts</div>
+      <div>↩️ Free date changes</div>
+    </div>
+  </section>
+
+  <section id="offers" class="offers-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Onam season packages</h2>
+        <p class="muted">Real seat availability. Prices already include your Onam-season discount.</p>
+      </div>
+
+      <div class="offers-grid">
+        <% offers.forEach(function(offer, i) { %>
+        <article class="offer-card reveal theme-<%= offer.theme_color %>" style="animation-delay: <%= (i % 4) * 0.08 %>s">
+          <div class="offer-card-media">
+            <span class="badge-discount"><%= offer.discount_percent %>% OFF</span>
+            <span class="offer-emoji" aria-hidden="true">
+              <% if (offer.theme_color === 'emerald') { %>🛶<% } else if (offer.theme_color === 'amber') { %>⛰️<% } else if (offer.theme_color === 'rose') { %>🚣<% } else if (offer.theme_color === 'teal') { %>🦩<% } else { %>💦<% } %>
+            </span>
+          </div>
+          <div class="offer-card-body">
+            <div class="offer-dest"><%= offer.destination %></div>
+            <h3><%= offer.title %></h3>
+            <p class="muted offer-desc"><%= offer.description %></p>
+            <div class="offer-meta">
+              <span><%= offer.duration_days %> days</span>
+              <span><%= offer.seats_left %> seats left</span>
+            </div>
+            <div class="offer-price">
+              <span class="price-old">₹<%= offer.price_per_person.toLocaleString('en-IN') %></span>
+              <span class="price-new">₹<%= offer.discounted_price.toLocaleString('en-IN') %></span>
+              <span class="muted price-unit">/ person</span>
+            </div>
+            <a href="/offers/<%= offer.slug %>" class="btn btn-primary btn-block">View & book</a>
+          </div>
+        </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="why-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Why book with OnamTravel</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon">🎫</div>
+          <h3>Instant, real bookings</h3>
+          <p class="muted">Seats update live in our database the moment you pay — no waiting for confirmation emails.</p>
+        </div>
+        <div class="why-card reveal" style="animation-delay:.08s">
+          <div class="why-icon">🔐</div>
+          <h3>Secure by design</h3>
+          <p class="muted">Passwords are hashed, payments go through Razorpay's PCI-compliant checkout, and every booking is tied to your account.</p>
+        </div>
+        <div class="why-card reveal" style="animation-delay:.16s">
+          <div class="why-icon">🌿</div>
+          <h3>Local, small-batch hosts</h3>
+          <p class="muted">We work directly with Kerala houseboat operators and homestays — not mass resellers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details><summary>When does Onam fall in 2026?</summary><p class="muted">Thiruvonam, the main day of Onam, typically falls in late August or early September — the exact date follows the Malayalam calendar.</p></details>
+        <details><summary>Can I change my travel date after booking?</summary><p class="muted">Yes, contact us at least 5 days before departure and we'll help you reschedule, subject to availability.</p></details>
+        <details><summary>Is payment secure?</summary><p class="muted">All payments are processed through Razorpay. We never see or store your card details.</p></details>
+        <details><summary>Do I need an account to book?</summary><p class="muted">Yes — creating a free account lets you track your booking status and history from your dashboard.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section reveal">
+    <div class="container cta-inner">
+      <h2>Onam won't wait. Neither should you.</h2>
+      <p>Seats are moving fast across all five packages.</p>
+      <a href="#offers" class="btn btn-primary btn-lg">See all offers</a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+</body>
+</html>

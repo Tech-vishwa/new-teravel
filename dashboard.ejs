@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+<%- include('partials/header') %>
+<main>
+  <section class="dashboard-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h1>My bookings</h1>
+        <p class="muted">Hi <%= user.name %>, here's everything you've booked.</p>
+      </div>
+
+      <% if (bookings.length === 0) { %>
+        <div class="empty-state reveal">
+          <div class="empty-icon">🌼</div>
+          <h3>No bookings yet</h3>
+          <p class="muted">Explore our Onam packages and book your first trip.</p>
+          <a href="/#offers" class="btn btn-primary">Browse offers</a>
+        </div>
+      <% } else { %>
+        <div class="booking-list">
+          <% bookings.forEach(function(b, i) { %>
+          <div class="booking-row reveal" style="animation-delay: <%= (i % 5) * 0.05 %>s">
+            <div>
+              <div class="booking-title"><%= b.offer_title %></div>
+              <div class="muted"><%= b.destination %> · <%= b.travelers %> traveler(s) · <%= b.travel_date %></div>
+            </div>
+            <div class="booking-amount">₹<%= b.amount.toLocaleString('en-IN') %></div>
+            <div>
+              <span class="status-pill status-<%= b.status %>"><%= b.status %></span>
+            </div>
+          </div>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+</body>
+</html>
